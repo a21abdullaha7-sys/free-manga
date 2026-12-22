@@ -1,0 +1,51 @@
+/* مانجا A21: نفس الأساس، وكل قسم له هويته. المانجا حبر وورق وأحمر، والمانهوا بنفسجي ويشمي وشرايط طولية */
+@font-face{font-family:Lalezar;src:url(fonts/lalezar-arabic.woff2);font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Lalezar;src:url(fonts/lalezar-latin.woff2);font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--bg:#131014;--s1:#1c181d;--s2:#272128;--line:#3b333c;--tx:#f4eff0;--mut:#b9adb3;--ac:#f0503c;--acd:#1c0502;--pap:#f1ebdf;--ink:#17131a}
+[data-s=manhwa]{--bg:#14101f;--s1:#1d172c;--s2:#291f3c;--line:#3e3158;--tx:#f1eef8;--mut:#b5abc9;--ac:#6fdcc0;--acd:#04201a}
+.top{background:var(--bg)}.btn.p:hover{background:var(--ac);filter:brightness(1.1)}
+h1,.sec h2,.pg h1,.brand span,.door b{font-family:Lalezar,"Segoe UI",sans-serif;font-weight:400;letter-spacing:0}.brand{font-size:1.55rem}.sec h2{font-size:1.6rem}
+.top nav .sw{border:1px solid var(--line)}
+/* الاختيار */
+.doors{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100dvh - 70px);margin-bottom:-56px}
+.door{position:relative;overflow:hidden;text-decoration:none;display:grid;align-content:end;padding:clamp(20px,4vw,56px);isolation:isolate;min-height:340px}
+.door b{font-size:clamp(3.4rem,10vw,8rem);line-height:1;display:block}.door span{font-size:1.1rem;max-width:32ch}.door i{font-style:normal;display:inline-block;margin-top:16px;font-weight:700;border-bottom:3px solid}
+.door.m{background:var(--pap);color:var(--ink)}.door.m:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#17131a 32%,#0000 34%) 0 0/11px 11px;-webkit-mask:linear-gradient(200deg,#000,#0000 62%);mask:linear-gradient(200deg,#000,#0000 62%)}.door.m b{color:#d5311d}
+.door.k{background:#1d1530;color:#f1eef8}.door.k:before{content:"";position:absolute;inset:-10% 0;z-index:-1;background:repeating-linear-gradient(90deg,#6fdcc0 0 9%,#1d1530 9% 11%,#f28fa5 11% 20%,#1d1530 20% 22%,#7d6bd6 22% 31%,#1d1530 31% 33%);-webkit-mask:linear-gradient(160deg,#000c,#0000 58%);mask:linear-gradient(160deg,#000c,#0000 58%)}.door.k b{color:#6fdcc0}
+.door:hover i{border-color:currentColor;padding-inline-end:12px}.door i{justify-self:start;transition:padding .2s}
+/* الأغلفة */
+.cov{position:relative;aspect-ratio:2/3;overflow:hidden;display:grid;grid-template-rows:1fr auto;padding:10% 9%;container-type:inline-size;isolation:isolate;border-radius:3px;background:var(--pap);color:var(--ink);border:2px solid var(--ink);outline:1px solid var(--line)}
+.cov:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,var(--h,#d5311d) 30%,#0000 33%) 0 0/8px 8px;-webkit-mask:linear-gradient(var(--an,160deg),#000 5%,#0000 52%);mask:linear-gradient(var(--an,160deg),#000 5%,#0000 52%)}
+.cov b{align-self:end;font:400 clamp(.85rem,18cqw,3.4rem)/1.12 Lalezar,"Segoe UI",sans-serif!important;margin:0!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;overflow-wrap:anywhere;padding-top:6px}.cov b.m{font-size:clamp(.78rem,13.5cqw,2.5rem)!important}.cov b.s{font-size:clamp(.7rem,10.5cqw,2rem)!important}
+.cov i{font-style:normal;font-size:clamp(.62rem,7.5cqw,1.05rem);line-height:1.4;border-top:2px solid;margin-top:7%;padding-top:5%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cov u{position:absolute;top:7%;left:8%;text-decoration:none;writing-mode:vertical-rl;font:700 clamp(.62rem,9cqw,1.3rem)/1.15 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;max-height:52%;overflow:hidden;background:var(--ink);color:var(--pap);padding:.4em .16em}
+[data-s=manhwa] .cov{background:linear-gradient(190deg,var(--h,#4a3a86),#171026 78%);color:#fff;border:0;border-radius:12px}
+[data-s=manhwa] .cov:before{background:repeating-linear-gradient(90deg,#6fdcc0 0 6%,#0000 6% 8%,#f28fa5 8% 14%,#0000 14% 16%,#f3c969 16% 22%,#0000 22%);-webkit-mask:none;mask:none;inset:0 0 auto;height:4.5%}
+[data-s=manhwa] .cov u{writing-mode:horizontal-tb;background:none;color:#fffc;top:9%;left:auto;right:9%;font-family:"Malgun Gothic","Noto Sans KR",sans-serif;padding:0;max-width:82%}
+[data-s=manhwa] .cov i{border-top:1px solid #fff5}
+.cov.img{padding:0;border-color:var(--line)}.cov.img:before{display:none}.cov.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .cov{transition:transform .2s}.card:hover .cov{transform:translateY(-5px)}.card>small.k{color:var(--ac)}
+/* واجهة القسم */
+.hero.m{min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center;padding:44px var(--pad) 34px;background:var(--s1);border-bottom:1px solid var(--line)}.hero.m:after{display:none}.hero.m>div{padding:0;max-width:none}.hero.m h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.1}.hero.m p{font-size:1.1rem}
+.pan{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:clamp(260px,34vw,430px)}.pan a{overflow:hidden;border:3px solid var(--pap);background:var(--pap) center 18%/cover}.pan a:first-child{grid-row:1/3}.pan a:nth-child(3){background-position:center 40%}
+.pan.k{display:flex;gap:12px;align-items:center}.pan.k a{border:0;text-decoration:none;height:84%;overflow:visible;background:none;flex:1;border-radius:12px}.pan.k a:nth-child(2){transform:translateY(-8%)}.pan.k a:nth-child(1),.pan.k a:nth-child(3){transform:translateY(8%)}.pan.k .cov{height:100%;aspect-ratio:auto}
+/* صفحة العمل */
+.book{display:grid;grid-template-columns:minmax(170px,270px) minmax(0,1fr) 320px;gap:36px;padding:30px var(--pad)}.book .acts{margin:18px 0}.sumr{max-width:70ch}.sumr small{display:block;color:var(--mut);margin-top:6px}.sumr a{color:var(--ac)}
+.lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0 24px}.lk a{display:block;padding:12px 14px;background:var(--s1);border:1px solid var(--line);border-radius:10px;text-decoration:none;overflow-wrap:anywhere}.lk a:hover{border-color:var(--ac)}.lk small{display:block;color:var(--mut)}.lk .f{border-color:var(--ac)}
+.toc{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.toc a{display:block;padding:10px 12px;text-decoration:none;border:1px solid var(--line);border-radius:8px}.toc a:hover{border-color:var(--ac)}.toc small{display:block;color:var(--mut)}
+/* القارئ */
+.rdr{background:#0b090c;color:#eee;min-height:100dvh;margin-bottom:-56px;display:flex;flex-direction:column}
+.rt{position:sticky;top:0;z-index:10;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:#131014f5;border-bottom:1px solid #3b333c}.rt .btn{min-height:40px;padding:0 13px}.rt select{height:40px;max-width:230px;background:#272128;border:1px solid #3b333c;border-radius:8px;padding:0 8px}.rt .ti{flex:1 1 160px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage{flex:1;display:grid;place-items:center;position:relative;min-height:60dvh;touch-action:pan-y pinch-zoom;user-select:none;padding:8px 0}
+.stage.two{grid-auto-flow:column;justify-content:center;gap:0}.stage img{display:block;max-width:100%;max-height:calc(100dvh - 132px);object-fit:contain;background:#1c181d;cursor:pointer}.stage.two img{max-width:50vw}.stage.wide img{max-height:none;width:min(100%,1100px)}
+.strip{display:block;padding:0}.strip img{width:min(100%,900px);max-height:none;margin:0 auto 6px;min-height:120px;cursor:auto}
+.stage .bad{padding:40px;text-align:center}.cap{padding:6px 16px;text-align:center;max-width:70ch;margin:auto}
+.rb{position:sticky;bottom:0;display:flex;gap:12px;align-items:center;padding:8px 14px max(8px,env(safe-area-inset-bottom));background:#131014f5;border-top:1px solid #3b333c}.rb input{flex:1;min-width:0;width:0;accent-color:var(--ac)}.rb output{min-width:88px;text-align:center;font-variant-numeric:tabular-nums}
+.crd{text-align:center;color:#b9adb3;font-size:.85rem;padding:6px 14px;margin:0}
+@media(max-width:1100px){.book{grid-template-columns:minmax(120px,210px) minmax(0,1fr)}.book aside{grid-column:1/-1;order:3}}
+@media(max-width:860px){.rt select{flex:1;min-width:0}.rb{gap:8px}.rb output{min-width:74px}.top{position:static}.hero.m{grid-template-columns:1fr;padding-top:26px}.doors{grid-template-columns:1fr;min-height:calc(100dvh - 62px)}.door{min-height:42dvh}.rt .ti{flex-basis:100%}.stage img{max-height:calc(100dvh - 175px)}}
+@media(max-width:560px){.book{grid-template-columns:104px minmax(0,1fr);gap:18px}.book .rest{grid-column:1/-1}}
+.top[hidden],footer[hidden],.search[hidden]{display:none!important}
+.strip img{scroll-margin-top:60px}
+.strip img.wt{height:80vh;object-fit:contain}
+.rest h2{margin:26px 0 8px}
